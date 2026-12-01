@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ON TIME SPORTS</title>
+    <STYLE>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Tahoma, sans-serif;
+            background: #070707;
+            color: #fff;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* =========================NAVBAR========================= */
+        .navbar {
+            min-height: 75px;
+            padding: 15px 5%;
+            background: rgba(0, 0, 0, .97);
+            border-bottom: 1px solid #292929;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        white-space: nowrap;
+        }
+
+        .logo span {
+        color: #fff;
+        }
+
+        .logo strong {
+        color: #e50914;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #ddd;
+            position: relative;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #e00000;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -7px;
+            width: 0;
+            height: 2px;
+            background: #e00000;
+            transition: .3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .live-button {
+            background: #d90000;
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        /* =========================HERO========================= */
+        .hero {
+            min-height: 330px;
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.55),
+                    rgba(0,0,0,.9)
+                ),
+                url("2.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content span {
+            color: #ff0000;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            margin: 10px 0;
+        }
+
+        .hero-content p {
+            color: #aaa;
+            font-size: 17px;
+        }
+        /* =========================LIVE SECTION========================= */
+        .section {
+            width: 90%;
+            max-width: 1400px;
+            margin: auto;
+            padding: 70px 0;
+        }
+
+        .heading {
+            border-right: 4px solid #e00000;
+            padding-right: 15px;
+            margin-bottom: 35px;
+        }
+
+        .heading span {
+            color: #e00000;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .heading h2 {
+            font-size: 32px;
+            margin-top: 5px;
+        }
+        /* =========================PLAYER========================= */
+        .player-area {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .video-screen {
+            min-height: 550px;
+            background:
+                radial-gradient(
+                    circle,
+                    #222 0%,
+                    #0b0b0b 60%,
+                    #000 100%
+                );
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-screen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    135deg,
+                    transparent 45%,
+                    rgba(255,0,0,.08) 50%,
+                    transparent 55%
+                );
+            background-size: 30px 30px;
+        }
+
+        .play-button {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #e00000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            position: relative;
+            z-index: 2;
+            box-shadow:
+                0 0 0 10px rgba(224,0,0,.15),
+                0 0 40px rgba(224,0,0,.35);
+        }
+
+        .screen-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #e00000;
+            padding: 7px 14px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .video-title {
+            padding: 20px 5px 5px;
+        }
+
+        .video-title h2 {
+            font-size: 24px;
+        }
+
+        .video-title p {
+            color: #999;
+            margin-top: 5px;
+        }
+        /* =========================CHANNELS========================= */
+        .channels {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .channel-card {
+            background: #111;
+            border: 1px solid #292929;
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 8px;
+            transition: .3s;
+        }
+
+        .channel-card:hover {
+            border-color: #e00000;
+            transform: translateY(-5px);
+        }
+
+        .channel-logo {
+            width: 65px;
+            height: 65px;
+            margin: auto auto 15px;
+            border-radius: 50%;
+            background: #e00000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .channel-card h3 {
+            margin-bottom: 5px;
+        }
+
+        .channel-card p {
+            color: #888;
+            font-size: 13px;
+        }
+        /* =========================LIVE MATCHES========================= */
+        .matches {
+            background: #0d0d0d;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+        }
+
+        .match-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .match-card {
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 8px;
+            padding: 22px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .match-card:hover {
+            border-color: #e00000;
+        }
+
+        .match-top {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .live {
+            color: #ff0000;
+            font-weight: bold;
+        }
+
+        .teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .team {
+            width: 35%;
+        }
+
+        .team-icon {
+            width: 55px;
+            height: 55px;
+            background: #222;
+            border-radius: 50%;
+            margin: auto auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .team h3 {
+            font-size: 15px;
+        }
+        .team img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+        }
+
+        .score {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .score strong {
+            font-size: 28px;
+        }
+
+        .score small {
+            color: #e00000;
+            margin-top: 5px;
+        }
+        /* =========================INFO========================= */
+
+        .info-box {
+            margin-top: 30px;
+            background: #111;
+            border-right: 4px solid #e00000;
+            padding: 25px;
+        }
+
+        .info-box h3 {
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #999;
+        }
+        /* =========================SOCIAL========================= */
+        .social-media {
+            padding: 80px 20px;
+            text-align: center;
+            background: #111;
+            border-top: 2px solid #e50914;
+        }
+
+        .social-media h2 {
+        font-size: 36px;
+        margin-bottom: 15px;
+        color: #fff;
+        font-weight: bold;
+        }
+
+        .social-media p {
+        color: #bbb;
+        font-size: 18px;
+        margin-bottom: 35px;
+        }
+
+        .social-icons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+        }
+
+        .social-icons a {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #222;
+        border-radius: 50%;
+        border: 2px solid #333;
+        transition: 0.3s ease;
+        }
+
+        .social-icons a:hover {
+        transform: translateY(-8px);
+        border-color: #e50914;
+        box-shadow: 0 0 20px rgba(229, 9, 20, 0.6);
+        }
+
+        .social-icons img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        transition: 0.3s ease;
+        }
+
+        .social-icons a:hover img {
+        transform: scale(1.15);
+        }
+/* ========================FOOTER========================= */ */
+        footer {
+        background: #000;
+        border-top: 1px solid #222;
+        padding: 40px 5%;
+        }          
+        .footer-content {
+        max-width: 1400px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        }
+
+        .footer-logo {
+        font-size: 22px;
+        font-weight: bold;
+        }
+
+        .footer-logo span {
+        color: #e00000;
+        }
+
+        .footer-copy {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        }
+
+        .footer-copy p {
+        color: #888;
+        font-size: 13px;
+        }
+        /* =========================Scrollbar========================= */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e00000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff2222;
+}
+        /* =========================RESPONSIVE========================= */
+        @media (max-width: 1100px) {
+            .navbar nav {
+                gap: 12px;
+            }
+
+            .channels {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .match-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .navbar nav {
+                order: 3;
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 5px;
+            }
+
+            .navbar nav a {
+                white-space: nowrap;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .section {
+                width: 92%;
+                padding: 50px 0;
+            }
+
+            .video-screen {
+                min-height: 350px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .channels {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .video-screen {
+                min-height: 260px;
+            }
+
+            .play-button {
+                width: 70px;
+                height: 70px;
+                font-size: 27px;
+            }
+
+        }
+    </STYLE>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="ahmed.html" class="logo">
+            <span>ON TIME</span>
+            <strong>SPORTS</strong>
+        </a>
+
+        <nav>
+            <a href="ahmed.html">الرئيسية</a>
+            <a href="news.html">الأخبار</a>
+            <a href="live.html">البث المباشر</a>
+        </nav>
+        <a href="live.html" class="live-button">🔴 مباشر</a>
+    </header>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <span>ON TIME SPORTS LIVE</span>
+            <h1>البث المباشر</h1>
+            <p>
+                شاهد أهم الأحداث والمباريات الرياضية مباشرة
+            </p>
+        </div>
+    </section>
+    <!-- PLAYER -->
+    <section class="section">
+        <div class="heading">
+            <span>LIVE NOW</span>
+            <h2>🔴 البث المباشر الآن</h2>
+        </div>
+
+        <div class="player-area">
+            <div class="video-screen">
+                <div class="screen-info">
+                    🔴 LIVE
+                </div>
+                <div class="play-button">
+                    ▶
+                </div>
+            </div>
+
+            <div class="video-title">
+                <h2>ON TIME SPORTS - البث المباشر</h2>
+            </div>
+        </div>
+    </section>
+    <!-- CHANNELS -->
+
+    <section class="section">
+        <div class="heading">
+            <span>CHANNELS</span>
+            <h2>📡 القنوات المتاحة</h2>
+        </div>
+
+        <div class="channels">
+            <div class="channel-card">
+                <div class="channel-logo">TV</div>
+                <h3>ON TIME SPORTS 1</h3>
+                <p>رياضة ومباريات</p>
+            </div>
+
+            <div class="channel-card">
+                <div class="channel-logo">TV</div>
+                <h3>ON TIME SPORTS 2</h3>
+                <p>مباريات وتحليلات</p>
+            </div>
+
+            <div class="channel-card">
+                <div class="channel-logo">⚽</div>
+                <h3>Football</h3>
+                <p>مباريات كرة القدم</p>
+            </div>
+
+            <div class="channel-card">
+                <div class="channel-logo">🏆</div>
+                <h3>Sports Plus</h3>
+                <p>أهم البطولات</p>
+            </div>
+        </div>
+    </section>
+    <!-- LIVE MATCHES -->
+    <section class="matches">
+        <div class="section">
+            <div class="heading">
+                <span>LIVE MATCHES</span>
+                <h2>🔥 المباريات المباشرة</h2>
+            </div>
+
+            <div class="match-grid">
+                <div class="match-card">
+                    <div class="match-top">
+                        <span>الدوري المصري</span>
+                        <span class="live">🔴 LIVE</span>
+                    </div>
+
+                    <div class="teams">
+                        <div class="team">
+                            <div class="team-icon"><img src="aaa.jpg" alt=""></div>
+                            <h3>الأهلي</h3>
+                        </div>
+
+                        <div class="score">
+                            <strong>2 : 1</strong>
+                            <small>الشوط الثاني</small>
+                        </div>
+
+                        <div class="team">
+                            <div class="team-icon"><img src="z.jpg" alt=""></div>
+                            <h3>الزمالك</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-top">
+                        <span>الدوري الإنجليزي</span>
+                        <span class="live">🔴 LIVE</span>
+                    </div>
+
+                    <div class="teams">
+                        <div class="team">
+                            <div class="team-icon"><img src="l.jpg" alt=""></div>
+                            <h3>ليفربول</h3>
+                        </div>
+
+                        <div class="score">
+                            <strong>1 : 1</strong>
+                            <small>الشوط الأول</small>
+                        </div>
+
+                        <div class="team">
+                            <div class="team-icon"><img src="m.jpg" alt=""></div>
+                            <h3>مانشستر سيتي</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-top">
+                        <span>الدوري الإسباني</span>
+                        <span class="live">🔴 LIVE</span>
+                    </div>
+
+                    <div class="teams">
+                        <div class="team">
+                            <div class="team-icon"><img src="r.jpg" alt=""></div>
+                            <h3>ريال مدريد</h3>
+                        </div>
+
+                        <div class="score">
+                            <strong>0 : 0</strong>
+                            <small>الشوط الأول</small>
+                        </div>
+
+                        <div class="team">
+                            <div class="team-icon"><img src="b.jpg" alt=""></div>
+                            <h3>برشلونة</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SOCIAL -->
+<section class="social-media">
+        <h2>ON TIME SPORTS تابع</h2>
+        <p>
+    تابعنا لمعرفة آخر الأخبار والنتائج والمباريات
+        </p>
+        <div class="social-icons">
+    <a href="https://www.facebook.com/share/1Daokjdg52/"><img src="f.png" alt="Facebook"></a>
+    <a href="https://instagram.com/onsport?xtok=MTZ0bTQ3azlmMHdnNw%3D%3D"><img src="i.png" alt="Instagram"></a>
+    <a href="https://www.tiktok.com/@onsport?_r=1&_t=ZS-9AVOlRDpkNa"><img src="t.png" alt="Twitter"></a>
+        <a href="https://youtube.com/@onsporteg?si=vhRjBrUaDl47M62C"><img src="y.png" alt="YouTube"></a>
+</div>  
+</section>
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                ON TIME <span>SPORTS</span>
+            </div>
+
+            <div class="footer-copy">
+                <p>
+                    © 2026 ON TIME SPORTS
+                    جميع الحقوق محفوظة
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

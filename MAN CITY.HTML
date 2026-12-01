@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ON TIME SPORTS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Tahoma, sans-serif;
+            background: #050505;
+            color: white;
+            min-height: 100vh;
+        }
+        /* =========================TOP LIVE BAR========================= */
+        .live-bar {
+            background: #0d0d0d;
+            border-bottom: 1px solid #292929;
+            padding: 15px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .logo span {
+            color: #e00000;
+        }
+
+        .live {
+            background: #e00000;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: .55;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }  
+        /* =========================MAIN========================= */
+        .match-page {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+        /* =========================MATCH HEADER========================= */
+        .match-header {
+            background:
+                linear-gradient(
+                    135deg,
+                    #151515,
+                    #080808
+                );
+            border: 1px solid #292929;
+            border-radius: 18px;
+            padding: 45px 30px;
+            text-align: center;
+        }
+
+        .competition {
+            color: #e00000;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .match-title {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .match-status {
+            display: inline-block;
+            background: #e00000;
+            padding: 7px 22px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        /* =========================TEAMS========================= */
+        .teams {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .team {
+            text-align: center;
+        }
+
+        .team-logo {
+            width: 115px;
+            height: 115px;
+            margin: auto auto 15px;
+            border-radius: 50%;
+            background: #202020;
+            border: 2px solid #3a3a3a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        .team-logo img{
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            
+        }
+        .team h2 {
+            font-size: 28px;
+        }
+
+        .score {
+            font-size: 52px;
+            font-weight: 900;
+        }
+
+        .versus {
+            color: #888;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        /* =========================MATCH DETAILS========================= */
+        .details-title {
+            margin: 45px 0 20px;
+            font-size: 28px;
+            border-right: 5px solid #e00000;
+            padding-right: 12px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .detail-card {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .detail-card:hover {
+            border-color: #e00000;
+            transform: translateY(-5px);
+        }
+
+        .detail-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .detail-card h3 {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .detail-card p {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .detail-card .red {
+            color: #e00000;
+        }
+        /* =========================BROADCAST========================= */
+        .broadcast {
+            margin-top: 30px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #151515,
+                    #0b0b0b
+                );
+            border: 1px solid #292929;
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .broadcast h2 {
+            margin-bottom: 25px;
+        }
+
+        .channel {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: #080808;
+            border: 1px solid #333;
+            padding: 18px 30px;
+            border-radius: 10px;
+        }
+
+        .channel-logo {
+            width: 50px;
+            height: 50px;
+            background: #e00000;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .channel-info {
+            text-align: right;
+        }
+
+        .channel-info h3 {
+            display: block;
+            font-size: 18px;
+        }
+
+        .channel-info h2 {
+            color: #888;
+            font-size: 13px;
+        }
+        /* =========================COMMENTATOR========================= */
+        .commentator {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .commentator-card {
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .commentator-card .icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .commentator-card h3 {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .commentator-card p {
+            font-size: 19px;
+            font-weight: bold;
+        }
+        /* =========================MATCH DAY========================= */
+        .day-box {
+            margin-top: 25px;
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .day-item span {
+            display: block;
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .day-item strong {
+            font-size: 20px;
+        }
+        /* =========================RESPONSIVE========================= */
+        @media (max-width: 750px) {
+            .teams {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .score-box {
+                order: 2;
+            }
+
+            .team:first-child {
+                order: 1;
+            }
+
+            .team:last-child {
+                order: 3;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .commentator {
+                grid-template-columns: 1fr;
+            }
+
+            .day-box {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .match-header {
+                padding: 30px 15px;
+            }
+
+            .match-title {
+                font-size: 25px;
+            }
+
+            .team h2 {
+                font-size: 22px;
+            }
+
+            .score {
+                font-size: 42px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .channel {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- =========================MATCH PAGE========================= -->
+<main class="match-page">
+        <!-- MATCH HEADER -->
+        <section class="match-header">
+            <div class="competition">
+                🏆 الدوري الإنجليزي الممتاز
+            </div>
+
+            <h1 class="match-title">ليفربول × مانشستر سيتي</h1>
+            <div class="match-status">🔴 تفاصيل البث</div>
+            <div class="teams">
+                <div class="team">
+                    <div class="team-logo"><img src="l.jpg" alt=""></div>
+                    <h2>ليفربول</h2>
+                </div>
+
+                <div class="score-box">
+                    <div class="score">VS</div>
+                    <div class="versus">لم تبدأ المباراة</div>
+                </div>
+
+                <div class="team">
+                    <div class="team-logo"><img src="m.jpg" alt=""></div>
+                    <h2>مانشستر سيتي</h2>
+                </div>
+            </div>
+        </section>
+        <!-- =========================MATCH DETAILS========================= -->
+        <h2 class="details-title">تفاصيل المباراة</h2>
+        <section class="details-grid">
+            <div class="detail-card">
+
+                <div class="detail-icon">🏟️</div>
+                <h3>ملعب المباراة</h3>
+                <p class="red">أنفيلد</p>
+            </div>
+            <div class="detail-card">
+                <div class="detail-icon">🏆</div>
+                <h3>البطولة</h3>
+                <p>الدوري الإنجليزي الممتاز</p>
+            </div>
+            <div class="detail-card">
+                <div class="detail-icon">📅</div>
+                <h3>يوم المباراة</h3>
+                <p>الأحد 11 أكتوبر 2026</p>
+            </div>
+            <div class="detail-card">
+                <div class="detail-icon">⏰</div>
+                <h3>موعد المباراه</h3>
+                <p>بتوقيت مصر 9:30</p>
+            </div>
+            <div class="detail-card">
+                <div class="detail-icon">📺</div>
+                <h3>القناة الناقله</h3>
+                <p class="red">ON Sports</p>
+            </div>
+            <div class="detail-card">
+                <div class="detail-icon">🔢</div>
+                <h3>الجولة</h3>
+                <p>الجولة السادسة</p>
+            </div>
+        </section>
+        <!-- =========================BROADCAST========================= -->
+        <h2 class="details-title">معلومات البث</h2>
+        <section class="broadcast">
+            <h2>📺القناة الناقلة</h2>
+            <div class="channel">
+                <div class="channel-logo">ON </div>
+                <div class="channel-info">
+                    <h3>ON Sports</h3>
+                    <h2>البث المصري الرسمي للمباراة</h2>
+                </div>
+            </div>
+        </section>
+        <!-- =========================COMMENTATOR========================= -->
+        <div class="commentator">
+            <div class="commentator-card">
+                <div class="icon">🎙️</div>
+                <h3>المعلق</h3>
+                <p>لم يتم الإعلان عنه رسميًا</p>
+            </div>
+            <div class="commentator-card">
+                <div class="icon">🏟️</div>
+                <h3>الملعب</h3>
+                <p>Anfield</p>
+            </div>
+        </div>
+        <!-- =========================DATE & TIME========================= -->
+        <section class="day-box">
+            <div class="day-item">
+                <h2>اليوم</h2>
+                <h3>الأحد</h3>
+            </div>
+            <div class="day-item">
+                <h2>التاريخ</h2>
+                <h3>11 أكتوبر 2026</h3>
+            </div>
+            <div class="day-item">
+                <h2>الموعد</h2>
+                <h3>16:30</h3>
+            </div>
+
+            <div class="day-item">
+                <span>المكان</span>
+                <strong>أنفيلد</strong>
+            </div>
+        </section>
+        </div>
+        </main>
+</body>
+</html>
